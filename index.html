@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة المحافظ الاستثمارية - تداول السعودية</title>
+  <title>بوابة المحافظ الاستثمارية — تداول السعودية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -20,7 +20,6 @@
       --accent: #1d5fa7;
       --accent-soft: #eaf2fb;
       --danger: #b91c1c;
-      --danger-soft: #fef2f2;
       --warn: #b45309;
       --warn-soft: #fffbeb;
       --success: #15803d;
@@ -45,7 +44,6 @@
       padding: 20px;
     }
 
-    /* Header */
     .topbar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -128,7 +126,6 @@
     }
     .btn-accent:hover { background: #164982; }
 
-    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -166,7 +163,6 @@
     .neg { color: var(--danger); }
     .warn-txt { color: var(--warn); }
 
-    /* Alerts & Rules */
     .alerts-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -221,7 +217,6 @@
       color: #1e3a8a;
     }
 
-    /* Portfolio Cards */
     .portfolios-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
@@ -287,7 +282,6 @@
       padding: 10px 12px;
     }
 
-    /* Filter & Table */
     .table-section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -385,7 +379,6 @@
       border: 1px solid #fcd34d;
     }
 
-    /* Rules Footer */
     .rules-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -409,7 +402,6 @@
 
     .rules-box li { margin-bottom: 6px; }
 
-    /* Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -466,33 +458,32 @@
       justify-content: flex-end;
       gap: 10px;
       margin-top: 14px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Topbar -->
     <div class="topbar">
       <div class="brand">
         <h1>بوابة المحافظ الاستثمارية — السوق السعودي (تداول)</h1>
         <p>متابعة القيمة التاريخية والحالية، الربح/الخسارة السعرية، التوزيعات المحققة، وأهداف التخارج</p>
         <div class="sync-status" id="syncStatus">
           <span class="dot"></span>
-          <span id="syncText">مرتبط بـ Google Sheets — جاري التحقق من التحديث...</span>
+          <span id="syncText">جاهز — اضغط "مزامنة Google Sheets" أو استخدم اللصق السريع</span>
         </div>
       </div>
       <div class="actions">
-        <button class="btn-primary" onclick="syncFromGoogleSheet()">تحديث الأسعار الآن</button>
-        <button class="btn-accent" onclick="openModal('sheetModal')">إعدادات Google Sheets</button>
+        <button class="btn-primary" onclick="syncFromGoogleSheet()">مزامنة Google Sheets</button>
+        <button class="btn-accent" onclick="openModal('sheetModal')">لصق سريع / إعدادات الشيت</button>
         <button onclick="openModal('zajajModal')">تحديث زجاج (الراجحي)</button>
         <button onclick="openModal('addStockModal')">+ إضافة سهم</button>
+        <button onclick="resetToDefault()">استعادة البيانات الأصلية</button>
       </div>
     </div>
 
-    <!-- KPIs -->
     <div class="kpi-grid" id="kpiGrid"></div>
 
-    <!-- Alerts -->
     <div class="alerts-box">
       <div class="alerts-header">
         <h2>تنبيهات التخارج والمتابعة الفورية</h2>
@@ -501,10 +492,8 @@
       <div id="alertsList"></div>
     </div>
 
-    <!-- Portfolios -->
     <div class="portfolios-grid" id="portfoliosGrid"></div>
 
-    <!-- Holdings Table -->
     <div class="table-section">
       <div class="table-toolbar">
         <div class="tabs">
@@ -539,12 +528,11 @@
       </div>
     </div>
 
-    <!-- Rules -->
     <div class="rules-box">
       <h3>قواعد المتابعة المعتمدة</h3>
       <ul>
         <li>الاحتفاظ بمتوسطات التكلفة التاريخية وعدم تغييرها عند تحديث السوق.</li>
-        <li>تحديث أسعار السوق من تداول السعودية عبر جدول Google Sheets المرتبط.</li>
+        <li>تحديث أسعار السوق من تداول السعودية عبر المزامنة أو اللصق السريع أو التعديل المباشر.</li>
         <li>فصل الربح والخسارة السعرية غير المحققة عن التوزيعات والعوائد المحققة.</li>
         <li>التنبيه عند وصول الأسهم إلى مناطق التخارج المحددة أعلاه وعدم تغيير الأهداف إلا بقرار جديد.</li>
         <li>إعادة حساب محفظة الراجحي والإجمالي بعد إدخال كمية ومتوسط تكلفة زجاج.</li>
@@ -552,21 +540,16 @@
     </div>
   </div>
 
-  <!-- Sheet Settings Modal -->
   <div class="modal-backdrop" id="sheetModal">
     <div class="modal">
-      <h3>ربط وتحديث الأسعار من Google Sheets</h3>
-      <p style="font-size:0.86rem;color:var(--muted)">
-        الملف المرتبط حالياً: <strong>13f1WTs8VUCeDb5G10B2DmVO-QfRtZZE9hifU8BVevUg</strong>.
-        تأكد من أن الملف مشارَك بصلاحية <strong>"أي شخص لديه الرابط (Viewer)"</strong> ليتم سحب الأسعار تلقائياً.
-      </p>
+      <h3>تحديث الأسعار وإعدادات Google Sheets</h3>
       <div class="form-group">
-        <label>رابط ملف Google Sheets أو رابط CSV المنشور</label>
+        <label>رابط CSV المنشور من Google Sheets</label>
         <input type="text" id="sheetUrlInput" />
       </div>
       <div class="form-group" style="margin-top:12px">
-        <label>لصق سريع لأسعار (الرمز والـسعر مفصولين بفاصلة أو مسافة أو Tab)</label>
-        <textarea id="quickPasteInput" rows="4" placeholder="مثال:&#10;1020 11.10&#10;2222 27.15"></textarea>
+        <label>لصق سريع لأسعار الأسهم (الرمز والسعر في كل سطر)</label>
+        <textarea id="quickPasteInput" rows="5" placeholder="مثال:&#10;1020 11.10&#10;2222 27.15&#10;4190 16.50"></textarea>
       </div>
       <div class="modal-footer">
         <button onclick="closeModal('sheetModal')">إغلاق</button>
@@ -576,7 +559,6 @@
     </div>
   </div>
 
-  <!-- Zajaj Modal -->
   <div class="modal-backdrop" id="zajajModal">
     <div class="modal">
       <h3>تحديث بيانات سهم زجاج (2150) — الراجحي كابيتال</h3>
@@ -595,13 +577,12 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button onclick="closeModal('zajajModal')">إلغاء</button>
+        <button onclick="closeModal('zajajModal')">إلاء</button>
         <button class="btn-primary" onclick="saveZajaj()">حفظ وإعادة الحساب</button>
       </div>
     </div>
   </div>
 
-  <!-- Add Stock Modal -->
   <div class="modal-backdrop" id="addStockModal">
     <div class="modal">
       <h3>إضافة سهم جديد إلى المحفظة</h3>
@@ -647,70 +628,66 @@
   </div>
 
   <script>
-    const SHEET_ID = '13f1WTs8VUCeDb5G10B2DmVO-QfRtZZE9hifU8BVevUg';
-    const DEFAULT_SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit?gid=0#gid=0`;
-    const STORAGE_KEY = 'tadawul_portfolios_v1';
+    const PUBLISHED_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSF40-5IHmSJqRV2ImOVUdqHb5zx43qXpKsZbO7FSKlnWYosX2lJeEuNzWF9WozThWt9tszTMOzw65u/pub?output=csv';
+    const STORAGE_KEY = 'tadawul_portfolios_clean_v1';
 
-    const defaultState = {
-      sheetUrl: DEFAULT_SHEET_URL,
-      lastUpdated: null,
-      portfoliosMeta: {
-        'الأهلي كابيتال': {
-          cash: 2622.50,
-          dividendsStocks: 52525.28,
-          dividendsSukuk: 9501.25,
-          realizedLoss: 0,
-          notes: 'توزيعات الأسهم: 52,525.28 ر.س (منها سال 967.50، أرامكو 1,187، جرير 457) + عوائد صكوك الأهلي: 9,501.25 ر.س | النقد الكلي: 2,622.50 ر.س.'
+    function cloneDefault() {
+      return {
+        sheetUrl: PUBLISHED_CSV_URL,
+        lastUpdated: null,
+        portfoliosMeta: {
+          'الأهلي كابيتال': {
+            cash: 2622.50,
+            dividendsStocks: 52525.28,
+            dividendsSukuk: 9501.25,
+            realizedLoss: 0,
+            notes: 'توزيعات الأسهم: 52,525.28 ر.س (منها سال 967.50، أرامكو 1,187، جرير 457) + عوائد صكوك الأهلي: 9,501.25 ر.س | النقد الكلي: 2,622.50 ر.س.'
+          },
+          'دراية المالية': {
+            cash: 0,
+            dividendsStocks: 23042.90,
+            dividendsSukuk: 0,
+            realizedLoss: 20000.00,
+            notes: 'توزيعات دراية (2021–2026): 23,042.90 ر.س | خسارة محققة إضافية نحو 20,000 ر.س بسبب شطب شركة.'
+          },
+          'الراجحي كابيتال': {
+            cash: 0,
+            dividendsStocks: 2832.70,
+            dividendsSukuk: 0,
+            realizedLoss: 0,
+            notes: 'توزيعات الراجحي: 2,832.70 ر.س (منها زجاج 103.50 ر.س) | بانتظار استكمال بيانات زجاج.'
+          }
         },
-        'دراية المالية': {
-          cash: 0,
-          dividendsStocks: 23042.90,
-          dividendsSukuk: 0,
-          realizedLoss: 20000.00,
-          notes: 'توزيعات دراية (2021–2026): 23,042.90 ر.س | خسارة محققة إضافية نحو 20,000 ر.س بسبب شطب شركة.'
-        },
-        'الراجحي كابيتال': {
-          cash: 0,
-          dividendsStocks: 2832.70,
-          dividendsSukuk: 0,
-          realizedLoss: 0,
-          notes: 'توزيعات الراجحي: 2,832.70 ر.س (منها زجاج 103.50 ر.س) | بانتظار استكمال بيانات زجاج.'
-        }
-      },
-      holdings: [
-        // الأهلي كابيتال (مطابق للكشوفات المرفقة: التكلفة 681,148.24 | السوق 596,037.42 | الخسارة -85,110.82)
-        { id: 'ahli-1020', portfolio: 'الأهلي كابيتال', ticker: '1020', name: 'بنك الجزيرة', qty: 3375, avgCost: 12.888059, costOverride: 43497.20, price: 10.92, target: '' },
-        { id: 'ahli-1833', portfolio: 'الأهلي كابيتال', ticker: '1833', name: 'الموارد', qty: 600, avgCost: 91.0811, costOverride: 54648.66, price: 83.85, target: '' },
-        { id: 'ahli-2040', portfolio: 'الأهلي كابيتال', ticker: '2040', name: 'الخزف السعودي', qty: 1300, avgCost: 32.39423, costOverride: 42112.50, price: 20.53, target: '' },
-        { id: 'ahli-2081', portfolio: 'الأهلي كابيتال', ticker: '2081', name: 'الخريف', qty: 200, avgCost: 127.98975, costOverride: 25597.95, price: 80.35, target: '' },
-        { id: 'ahli-2222', portfolio: 'الأهلي كابيتال', ticker: '2222', name: 'أرامكو السعودية', qty: 3500, avgCost: 28.674028, costOverride: 100359.08, price: 26.98, target: '' },
-        { id: 'ahli-2381', portfolio: 'الأهلي كابيتال', ticker: '2381', name: 'الحفر العربية', qty: 600, avgCost: 88.39725, costOverride: 53038.35, price: 92.50, target: '100 - 105' },
-        { id: 'ahli-3092', portfolio: 'الأهلي كابيتال', ticker: '3092', name: 'أسمنت الرياض', qty: 2000, avgCost: 27.71222, costOverride: 55424.44, price: 18.34, target: '' },
-        { id: 'ahli-4190', portfolio: 'الأهلي كابيتال', ticker: '4190', name: 'جرير', qty: 1528, avgCost: 13.318508, costOverride: 20350.68, price: 16.14, target: '17.30 - 18.20' },
-        { id: 'ahli-4263', portfolio: 'الأهلي كابيتال', ticker: '4263', name: 'سال', qty: 450, avgCost: 200.39804, costOverride: 90179.12, price: 172.90, target: '' },
-        { id: 'ahli-4264', portfolio: 'الأهلي كابيتال', ticker: '4264', name: 'طيران ناس', qty: 400, avgCost: 52.761225, costOverride: 21104.49, price: 41.78, target: '' },
-        { id: 'ahli-6014', portfolio: 'الأهلي كابيتال', ticker: '6014', name: 'الأمار', qty: 2100, avgCost: 49.63624, costOverride: 104236.11, price: 49.90, target: '52 - 54' },
-        { id: 'ahli-8210', portfolio: 'الأهلي كابيتال', ticker: '8210', name: 'بوبا العربية', qty: 369, avgCost: 191.29989, costOverride: 70589.66, price: 150.50, target: '' },
-
-        // دراية المالية
-        { id: 'der-4140', portfolio: 'دراية المالية', ticker: '4140', name: 'الموارد', qty: 50, avgCost: 88.793, price: 85.00, target: '' },
-        { id: 'der-2081', portfolio: 'دراية المالية', ticker: '2081', name: 'الخريف', qty: 9, avgCost: 129.00, price: 80.50, target: '' },
-        { id: 'der-2150', portfolio: 'دراية المالية', ticker: '2150', name: 'أميانتيت', qty: 2000, avgCost: 22.0974, price: 8.97, target: '' },
-        { id: 'der-2310', portfolio: 'دراية المالية', ticker: '2310', name: 'سبكيم', qty: 5602, avgCost: 25.256, price: 11.89, target: '' },
-        { id: 'der-3050', portfolio: 'دراية المالية', ticker: '3050', name: 'أسمنت الجنوب', qty: 1320, avgCost: 32.97, price: 15.09, target: '' },
-        { id: 'der-4163', portfolio: 'دراية المالية', ticker: '4163', name: 'المواساة', qty: 215, avgCost: 81.90, price: 58.35, target: '' },
-        { id: 'der-4142', portfolio: 'دراية المالية', ticker: '4142', name: 'SMC', qty: 36, avgCost: 25.00, price: 12.16, target: '' },
-        { id: 'der-4110', portfolio: 'دراية المالية', ticker: '4110', name: 'باتك', qty: 10000, avgCost: 3.2142, price: 1.59, target: '' },
-        { id: 'der-2382', portfolio: 'دراية المالية', ticker: '2382', name: 'المنجم', qty: 333, avgCost: 66.782, price: 50.85, target: '' },
-        { id: 'der-4183', portfolio: 'دراية المالية', ticker: '4183', name: 'سمو', qty: 950, avgCost: 39.4252, price: 29.00, target: '' },
-        { id: 'der-4330', portfolio: 'دراية المالية', ticker: '4330', name: 'الراجحي ريت', qty: 1191, avgCost: 8.2236, price: 7.11, target: '' },
-        { id: 'der-7203', portfolio: 'دراية المالية', ticker: '7203', name: 'علم', qty: 51, avgCost: 631.50, price: 639.50, target: '' },
-
-        // الراجحي كابيتال
-        { id: 'raj-4003', portfolio: 'الراجحي كابيتال', ticker: '4003', name: 'إكسترا', qty: 183, avgCost: 99.98, price: 67.15, target: '' },
-        { id: 'raj-2150', portfolio: 'الراجحي كابيتال', ticker: '2150', name: 'زجاج', qty: 0, avgCost: 0, price: 36.40, target: '', pendingInput: true }
-      ]
-    };
+        holdings: [
+          { id: 'ahli-1020', portfolio: 'الأهلي كابيتال', ticker: '1020', name: 'بنك الجزيرة', qty: 3375, avgCost: 12.888059, costOverride: 43497.20, price: 10.92, target: '' },
+          { id: 'ahli-1833', portfolio: 'الأهلي كابيتال', ticker: '1833', name: 'الموارد', qty: 600, avgCost: 91.0811, costOverride: 54648.66, price: 83.85, target: '' },
+          { id: 'ahli-2040', portfolio: 'الأهلي كابيتال', ticker: '2040', name: 'الخزف السعودي', qty: 1300, avgCost: 32.39423, costOverride: 42112.50, price: 20.53, target: '' },
+          { id: 'ahli-2081', portfolio: 'الأهلي كابيتال', ticker: '2081', name: 'الخريف', qty: 200, avgCost: 127.98975, costOverride: 25597.95, price: 80.35, target: '' },
+          { id: 'ahli-2222', portfolio: 'الأهلي كابيتال', ticker: '2222', name: 'أرامكو السعودية', qty: 3500, avgCost: 28.674028, costOverride: 100359.08, price: 26.98, target: '' },
+          { id: 'ahli-2381', portfolio: 'الأهلي كابيتال', ticker: '2381', name: 'الحفر العربية', qty: 600, avgCost: 88.39725, costOverride: 53038.35, price: 92.50, target: '100 - 105' },
+          { id: 'ahli-3092', portfolio: 'الأهلي كابيتال', ticker: '3092', name: 'أسمنت الرياض', qty: 2000, avgCost: 27.71222, costOverride: 55424.44, price: 18.34, target: '' },
+          { id: 'ahli-4190', portfolio: 'الأهلي كابيتال', ticker: '4190', name: 'جرير', qty: 1528, avgCost: 13.318508, costOverride: 20350.68, price: 16.14, target: '17.30 - 18.20' },
+          { id: 'ahli-4263', portfolio: 'الأهلي كابيتال', ticker: '4263', name: 'سال', qty: 450, avgCost: 200.39804, costOverride: 90179.12, price: 172.90, target: '' },
+          { id: 'ahli-4264', portfolio: 'الأهلي كابيتال', ticker: '4264', name: 'طيران ناس', qty: 400, avgCost: 52.761225, costOverride: 21104.49, price: 41.78, target: '' },
+          { id: 'ahli-6014', portfolio: 'الأهلي كابيتال', ticker: '6014', name: 'الأمار', qty: 2100, avgCost: 49.63624, costOverride: 104236.11, price: 49.90, target: '52 - 54' },
+          { id: 'ahli-8210', portfolio: 'الأهلي كابيتال', ticker: '8210', name: 'بوبا العربية', qty: 369, avgCost: 191.29989, costOverride: 70589.66, price: 150.50, target: '' },
+          { id: 'der-4140', portfolio: 'دراية المالية', ticker: '4140', name: 'الموارد', qty: 50, avgCost: 88.793, price: 85.00, target: '' },
+          { id: 'der-2081', portfolio: 'دراية المالية', ticker: '2081', name: 'الخريف', qty: 9, avgCost: 129.00, price: 80.50, target: '' },
+          { id: 'der-2150', portfolio: 'دراية المالية', ticker: '2150', name: 'أميانتيت', qty: 2000, avgCost: 22.0974, price: 8.97, target: '' },
+          { id: 'der-2310', portfolio: 'دراية المالية', ticker: '2310', name: 'سبكيم', qty: 5602, avgCost: 25.256, price: 11.89, target: '' },
+          { id: 'der-3050', portfolio: 'دراية المالية', ticker: '3050', name: 'أسمنت الجنوب', qty: 1320, avgCost: 32.97, price: 15.09, target: '' },
+          { id: 'der-4163', portfolio: 'دراية المالية', ticker: '4163', name: 'المواساة', qty: 215, avgCost: 81.90, price: 58.35, target: '' },
+          { id: 'der-4142', portfolio: 'دراية المالية', ticker: '4142', name: 'SMC', qty: 36, avgCost: 25.00, price: 12.16, target: '' },
+          { id: 'der-4110', portfolio: 'دراية المالية', ticker: '4110', name: 'باتك', qty: 10000, avgCost: 3.2142, price: 1.59, target: '' },
+          { id: 'der-2382', portfolio: 'دراية المالية', ticker: '2382', name: 'المنجم', qty: 333, avgCost: 66.782, price: 50.85, target: '' },
+          { id: 'der-4183', portfolio: 'دراية المالية', ticker: '4183', name: 'سمو', qty: 950, avgCost: 39.4252, price: 29.00, target: '' },
+          { id: 'der-4330', portfolio: 'دراية المالية', ticker: '4330', name: 'الراجحي ريت', qty: 1191, avgCost: 8.2236, price: 7.11, target: '' },
+          { id: 'der-7203', portfolio: 'دراية المالية', ticker: '7203', name: 'علم', qty: 51, avgCost: 631.50, price: 639.50, target: '' },
+          { id: 'raj-4003', portfolio: 'الراجحي كابيتال', ticker: '4003', name: 'إكسترا', qty: 183, avgCost: 99.98, price: 67.15, target: '' },
+          { id: 'raj-2150', portfolio: 'الراجحي كابيتال', ticker: '2150', name: 'زجاج', qty: 0, avgCost: 0, price: 36.40, target: '' }
+        ]
+      };
+    }
 
     let state = loadState();
     let currentFilter = 'ALL';
@@ -718,36 +695,39 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
+        if (!raw) return cloneDefault();
         const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(defaultState),
-          ...parsed,
-          portfoliosMeta: {
-            ...structuredClone(defaultState.portfoliosMeta),
-            ...(parsed.portfoliosMeta || {})
-          }
-        };
+        if (!parsed || !Array.isArray(parsed.holdings)) return cloneDefault();
+        return Object.assign(cloneDefault(), parsed);
       } catch (e) {
-        return structuredClone(defaultState);
+        return cloneDefault();
       }
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function resetToDefault() {
+      state = cloneDefault();
+      saveState();
+      renderAll();
+      document.getElementById('syncText').textContent = 'تمت استعادة البيانات الأصلية';
     }
 
     function fmt(num, dec = 2) {
-      return Number(num || 0).toLocaleString('en-US', {
+      const n = Number(num);
+      if (!isFinite(n)) return '0.00';
+      return n.toLocaleString('en-US', {
         minimumFractionDigits: dec,
         maximumFractionDigits: dec
       });
     }
 
     function getStockCost(h) {
-      if (typeof h.costOverride === 'number' && !isNaN(h.costOverride)) {
-        return h.costOverride;
-      }
+      if (typeof h.costOverride === 'number' && isFinite(h.costOverride)) return h.costOverride;
       return (Number(h.qty) || 0) * (Number(h.avgCost) || 0);
     }
 
@@ -757,16 +737,12 @@
 
     function getTargetStatus(h) {
       if (!h.target || !h.price) return null;
-      const nums = h.target.match(/\d+(\.\d+)?/g);
-      if (!nums || nums.length === 0) return null;
+      const nums = String(h.target).match(/\d+(\.\d+)?/g);
+      if (!nums || !nums.length) return null;
       const low = parseFloat(nums[0]);
-      const high = nums.length > 1 ? parseFloat(nums[1]) : low;
-      if (h.price >= low) {
-        return { type: 'target', label: 'وصل هدف التخارج' };
-      }
-      if (h.price >= low * 0.94) {
-        return { type: 'near', label: 'قريب من التخارج' };
-      }
+      if (!isFinite(low)) return null;
+      if (h.price >= low) return { type: 'target', label: 'وصل هدف التخارج' };
+      if (h.price >= low * 0.94) return { type: 'near', label: 'قريب من التخارج' };
       return null;
     }
 
@@ -776,28 +752,22 @@
       const marketValue = items.reduce((acc, h) => acc + getStockMarketValue(h), 0);
       const unrealizedPnL = marketValue - cost;
       const pnlPct = cost > 0 ? (unrealizedPnL / cost) * 100 : 0;
-      const meta = state.portfoliosMeta[name] || { cash: 0, dividendsStocks: 0, dividendsSukuk: 0, realizedLoss: 0 };
-      const totalDividends = (meta.dividendsStocks || 0) + (meta.dividendsSukuk || 0);
+      const meta = state.portfoliosMeta[name] || {};
+      const totalDividends = (Number(meta.dividendsStocks) || 0) + (Number(meta.dividendsSukuk) || 0);
       return {
         name,
-        items,
         cost,
         marketValue,
         unrealizedPnL,
         pnlPct,
-        cash: meta.cash || 0,
-        dividendsStocks: meta.dividendsStocks || 0,
-        dividendsSukuk: meta.dividendsSukuk || 0,
         totalDividends,
-        realizedLoss: meta.realizedLoss || 0,
+        realizedLoss: Number(meta.realizedLoss) || 0,
         notes: meta.notes || ''
       };
     }
 
     function renderAll() {
-      const pNames = ['الأهلي كابيتال', 'دراية المالية', 'الراجحي كابيتال'];
-      const summaries = pNames.map(computePortfolioSummary);
-
+      const summaries = ['الأهلي كابيتال', 'دراية المالية', 'الراجحي كابيتال'].map(computePortfolioSummary);
       const totalCost = summaries.reduce((a, s) => a + s.cost, 0);
       const totalMarket = summaries.reduce((a, s) => a + s.marketValue, 0);
       const totalUnrealized = totalMarket - totalCost;
@@ -825,7 +795,7 @@
         <div class="kpi-card">
           <div class="kpi-label">إجمالي التوزيعات والعوائد المحققة</div>
           <div class="kpi-value pos">+${fmt(totalDividends)} ر.س</div>
-          <div class="kpi-sub">أسهم + صكوك الأهلي (${fmt(totalDividends)})</div>
+          <div class="kpi-sub">أسهم + صكوك الأهلي</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">خسائر محققة (شطب دراية)</div>
@@ -839,7 +809,6 @@
         </div>
       `;
 
-      // Alerts
       const alerts = [];
       const zajaj = state.holdings.find(h => h.id === 'raj-2150');
       if (zajaj && (!zajaj.qty || zajaj.qty <= 0)) {
@@ -856,9 +825,7 @@
         if (st) {
           alerts.push(`
             <div class="alert-item ${st.type === 'target' ? 'alert-target' : 'alert-info'}">
-              <div>
-                <strong>${st.label}:</strong> <strong>${h.name} (${h.ticker})</strong> في محفظة ${h.portfolio} — السعر الحالي: <strong>${fmt(h.price)}</strong> | هدف التخارج: <strong>${h.target}</strong>
-              </div>
+              <div><strong>${st.label}:</strong> <strong>${h.name} (${h.ticker})</strong> في محفظة ${h.portfolio} — السعر الحالي: <strong>${fmt(h.price)}</strong> | هدف التخارج: <strong>${h.target}</strong></div>
             </div>
           `);
         }
@@ -871,7 +838,6 @@
       document.getElementById('lastUpdatedLabel').textContent =
         state.lastUpdated ? `آخر تحديث للأسعار: ${state.lastUpdated}` : 'آخر تحديث للأسعار: البيانات الأولية المعتمدة';
 
-      // Portfolios Cards
       document.getElementById('portfoliosGrid').innerHTML = summaries.map(s => `
         <div class="p-card">
           <div class="p-card-head">
@@ -902,7 +868,6 @@
         </div>
       `).join('');
 
-      // Table Rows
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const filtered = state.holdings.filter(h => {
         const matchP = currentFilter === 'ALL' || h.portfolio === currentFilter;
@@ -925,10 +890,7 @@
             <td>${h.qty > 0 ? fmt(h.qty, 0) : '<span class="warn-txt">بانتظار الإدخال</span>'}</td>
             <td>${avgDisplay > 0 ? fmt(avgDisplay, 2) : '—'}</td>
             <td>${fmt(cost)}</td>
-            <td>
-              <input type="number" step="0.01" class="price-input" value="${h.price || ''}"
-                onchange="updatePrice('${h.id}', this.value)" />
-            </td>
+            <td><input type="number" step="0.01" class="price-input" value="${h.price || ''}" onchange="updatePrice('${h.id}', this.value)" /></td>
             <td><strong>${fmt(mv)}</strong></td>
             <td class="${pnl >= 0 ? 'pos' : 'neg'}"><strong>${pnl >= 0 ? '+' : ''}${fmt(pnl)}</strong></td>
             <td class="${pct >= 0 ? 'pos' : 'neg'}">${cost > 0 ? (pct >= 0 ? '+' : '') + fmt(pct) + '%' : '—'}</td>
@@ -948,7 +910,7 @@
 
     function updatePrice(id, val) {
       const p = parseFloat(val);
-      if (isNaN(p) || p < 0) return;
+      if (!isFinite(p) || p < 0) return;
       const h = state.holdings.find(x => x.id === id);
       if (!h) return;
       h.price = p;
@@ -959,12 +921,12 @@
 
     function openModal(id) {
       if (id === 'sheetModal') {
-        document.getElementById('sheetUrlInput').value = state.sheetUrl || DEFAULT_SHEET_URL;
+        document.getElementById('sheetUrlInput').value = state.sheetUrl || PUBLISHED_CSV_URL;
       } else if (id === 'zajajModal') {
         const z = state.holdings.find(h => h.id === 'raj-2150');
-        document.getElementById('zajajQty').value = z?.qty || '';
-        document.getElementById('zajajAvg').value = z?.avgCost || '';
-        document.getElementById('zajajPrice').value = z?.price || 36.40;
+        document.getElementById('zajajQty').value = z && z.qty ? z.qty : '';
+        document.getElementById('zajajAvg').value = z && z.avgCost ? z.avgCost : '';
+        document.getElementById('zajajPrice').value = z && z.price ? z.price : 36.40;
       }
       document.getElementById(id).classList.add('open');
     }
@@ -983,7 +945,6 @@
         z.avgCost = avg;
         z.price = price;
         delete z.costOverride;
-        z.pendingInput = qty <= 0;
       }
       state.lastUpdated = new Date().toLocaleString('ar-SA');
       saveState();
@@ -1016,32 +977,15 @@
       renderAll();
     }
 
-    function extractSheetId(url) {
-      const m = (url || '').match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-      return m ? m[1] : SHEET_ID;
-    }
-
-    function getCsvUrls(url) {
-      const id = extractSheetId(url);
-      if (url && url.includes('output=csv')) {
-        return [url];
-      }
-      return [
-        `https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=0`,
-        `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&gid=0`
-      ];
-    }
-
     function parseCsvAndApplyPrices(csvText) {
-      const rows = csvText.split(/?
-/).filter(r => r.trim());
+      const rows = String(csvText || '').split(/\r?\n/).filter(r => r.trim());
       const priceMap = {};
       rows.forEach(row => {
         const cols = row.split(',').map(c => c.replace(/^"|"$/g, '').trim());
         if (cols.length >= 2) {
           const rawCode = cols[0].replace(/^TADAWUL:/i, '').trim();
           const num = parseFloat(cols[1]);
-          if (rawCode && !isNaN(num) && num > 0) {
+          if (rawCode && isFinite(num) && num > 0) {
             priceMap[rawCode] = num;
           }
         }
@@ -1065,27 +1009,34 @@
 
     async function syncFromGoogleSheet() {
       const statusEl = document.getElementById('syncText');
-      statusEl.textContent = 'جاري سحب أحدث الأسعار من Google Sheets...';
-      const urls = getCsvUrls(state.sheetUrl || DEFAULT_SHEET_URL);
+      const url = (state.sheetUrl || PUBLISHED_CSV_URL).trim();
+      statusEl.textContent = 'جاري جلب الأسعار من Google Sheets...';
 
-      for (const u of urls) {
-        try {
-          const res = await fetch(u, { cache: 'no-store' });
-          if (!res.ok) continue;
-          const text = await res.text();
-          if (text && !text.trim().startsWith('<!DOCTYPE') && !text.trim().startsWith('<html')) {
-            const count = parseCsvAndApplyPrices(text);
-            if (count > 0) {
-              statusEl.textContent = `تمت المزامنة تلقائياً (${count} تحديث سعري) من Google Sheets`;
-              return;
-            }
-          }
-        } catch (err) {
-          // try next fallback url
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+
+      try {
+        const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) {
+          statusEl.textContent = 'تعذر الجلب التلقائي — استخدم اللصق السريع لتحديث الأسعار فوراً';
+          return;
         }
+        const text = await res.text();
+        if (!text || text.trim().startsWith('<!DOCTYPE') || text.trim().startsWith('<html')) {
+          statusEl.textContent = 'تعذر قراءة CSV — تأكد من نشر الشيت CSV أو استخدم اللصق السريع';
+          return;
+        }
+        const count = parseCsvAndApplyPrices(text);
+        if (count > 0) {
+          statusEl.textContent = `تمت المزامنة (${count} سهم) من Google Sheets`;
+        } else {
+          statusEl.textContent = 'لم يتم العثور على أسعار صالحة في الشيت — استخدم اللصق السريع';
+        }
+      } catch (err) {
+        clearTimeout(timer);
+        statusEl.textContent = 'تعذر الاتصال بالشيت تلقائياً — استخدم اللصق السريع لتحديث الأسعار فوراً';
       }
-
-      statusEl.textContent = 'تعذر الجلب التلقائي — تأكد من مشاركة الشيت (أي شخص لديه الرابط) أو استخدم اللصق السريع';
     }
 
     function saveAndSyncSheet() {
@@ -1100,15 +1051,14 @@
 
     function applyQuickPaste() {
       const raw = document.getElementById('quickPasteInput').value || '';
-      const lines = raw.split(/?
-/).filter(l => l.trim());
+      const lines = raw.split(/\r?\n/).filter(l => l.trim());
       let count = 0;
       lines.forEach(line => {
-        const parts = line.trim().split(/[\s,;	]+/).filter(Boolean);
+        const parts = line.trim().split(/[\s,;\t]+/).filter(Boolean);
         if (parts.length >= 2) {
           const code = parts[0].replace(/^TADAWUL:/i, '').trim();
           const price = parseFloat(parts[1]);
-          if (code && !isNaN(price) && price > 0) {
+          if (code && isFinite(price) && price > 0) {
             state.holdings.forEach(h => {
               if (h.ticker === code) {
                 h.price = price;
@@ -1122,13 +1072,13 @@
         state.lastUpdated = new Date().toLocaleString('ar-SA');
         saveState();
         renderAll();
+        document.getElementById('syncText').textContent = `تم تحديث ${count} سهم عبر اللصق السريع`;
       }
       document.getElementById('quickPasteInput').value = '';
       closeModal('sheetModal');
     }
 
     renderAll();
-    syncFromGoogleSheet();
   </script>
 </body>
 </html>
