@@ -577,7 +577,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button onclick="closeModal('zajajModal')">إلاء</button>
+        <button onclick="closeModal('zajajModal')">إلغاء</button>
         <button class="btn-primary" onclick="saveZajaj()">حفظ وإعادة الحساب</button>
       </div>
     </div>
@@ -629,7 +629,7 @@
 
   <script>
     const PUBLISHED_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSF40-5IHmSJqRV2ImOVUdqHb5zx43qXpKsZbO7FSKlnWYosX2lJeEuNzWF9WozThWt9tszTMOzw65u/pub?output=csv';
-    const STORAGE_KEY = 'tadawul_portfolios_clean_v1';
+    const STORAGE_KEY = 'tadawul_portfolios_clean_v2';
 
     function cloneDefault() {
       return {
@@ -648,7 +648,7 @@
             dividendsStocks: 23042.90,
             dividendsSukuk: 0,
             realizedLoss: 20000.00,
-            notes: 'توزيعات دراية (2021–2026): 23,042.90 ر.س | خسارة محققة إضافية نحو 20,000 ر.س بسبب شطب شركة.'
+            notes: 'رقم المحفظة: 1029536 | توزيعات دراية (2021–2026): 23,042.90 ر.س | خسارة محققة إضافية نحو 20,000 ر.س بسبب شطب شركة.'
           },
           'الراجحي كابيتال': {
             cash: 0,
@@ -659,6 +659,7 @@
           }
         },
         holdings: [
+          // الأهلي كابيتال
           { id: 'ahli-1020', portfolio: 'الأهلي كابيتال', ticker: '1020', name: 'بنك الجزيرة', qty: 3375, avgCost: 12.888059, costOverride: 43497.20, price: 10.92, target: '' },
           { id: 'ahli-1833', portfolio: 'الأهلي كابيتال', ticker: '1833', name: 'الموارد', qty: 600, avgCost: 91.0811, costOverride: 54648.66, price: 83.85, target: '' },
           { id: 'ahli-2040', portfolio: 'الأهلي كابيتال', ticker: '2040', name: 'الخزف السعودي', qty: 1300, avgCost: 32.39423, costOverride: 42112.50, price: 20.53, target: '' },
@@ -671,18 +672,22 @@
           { id: 'ahli-4264', portfolio: 'الأهلي كابيتال', ticker: '4264', name: 'طيران ناس', qty: 400, avgCost: 52.761225, costOverride: 21104.49, price: 41.78, target: '' },
           { id: 'ahli-6014', portfolio: 'الأهلي كابيتال', ticker: '6014', name: 'الأمار', qty: 2100, avgCost: 49.63624, costOverride: 104236.11, price: 49.90, target: '52 - 54' },
           { id: 'ahli-8210', portfolio: 'الأهلي كابيتال', ticker: '8210', name: 'بوبا العربية', qty: 369, avgCost: 191.29989, costOverride: 70589.66, price: 150.50, target: '' },
-          { id: 'der-4140', portfolio: 'دراية المالية', ticker: '4140', name: 'الموارد', qty: 50, avgCost: 88.793, price: 85.00, target: '' },
-          { id: 'der-2081', portfolio: 'دراية المالية', ticker: '2081', name: 'الخريف', qty: 9, avgCost: 129.00, price: 80.50, target: '' },
-          { id: 'der-2150', portfolio: 'دراية المالية', ticker: '2150', name: 'أميانتيت', qty: 2000, avgCost: 22.0974, price: 8.97, target: '' },
-          { id: 'der-2310', portfolio: 'دراية المالية', ticker: '2310', name: 'سبكيم', qty: 5602, avgCost: 25.256, price: 11.89, target: '' },
-          { id: 'der-3050', portfolio: 'دراية المالية', ticker: '3050', name: 'أسمنت الجنوب', qty: 1320, avgCost: 32.97, price: 15.09, target: '' },
-          { id: 'der-4163', portfolio: 'دراية المالية', ticker: '4163', name: 'المواساة', qty: 215, avgCost: 81.90, price: 58.35, target: '' },
-          { id: 'der-4142', portfolio: 'دراية المالية', ticker: '4142', name: 'SMC', qty: 36, avgCost: 25.00, price: 12.16, target: '' },
+
+          // دراية المالية (محدّث بالكامل حسب كشف المحفظة 1029536)
+          { id: 'der-3050', portfolio: 'دراية المالية', ticker: '3050', name: 'أسمنت الجنوب', qty: 1320, avgCost: 32.9618, price: 15.23, target: '' },
+          { id: 'der-4163', portfolio: 'دراية المالية', ticker: '4163', name: 'المواساة', qty: 215, avgCost: 81.8891, price: 58.80, target: '' },
+          { id: 'der-4142', portfolio: 'دراية المالية', ticker: '4142', name: 'اس ام سي', qty: 36, avgCost: 25.0000, price: 12.20, target: '' },
           { id: 'der-4110', portfolio: 'دراية المالية', ticker: '4110', name: 'باتك', qty: 10000, avgCost: 3.2142, price: 1.59, target: '' },
-          { id: 'der-2382', portfolio: 'دراية المالية', ticker: '2382', name: 'المنجم', qty: 333, avgCost: 66.782, price: 50.85, target: '' },
-          { id: 'der-4183', portfolio: 'دراية المالية', ticker: '4183', name: 'سمو', qty: 950, avgCost: 39.4252, price: 29.00, target: '' },
-          { id: 'der-4330', portfolio: 'دراية المالية', ticker: '4330', name: 'الراجحي ريت', qty: 1191, avgCost: 8.2236, price: 7.11, target: '' },
-          { id: 'der-7203', portfolio: 'دراية المالية', ticker: '7203', name: 'علم', qty: 51, avgCost: 631.50, price: 639.50, target: '' },
+          { id: 'der-2382', portfolio: 'دراية المالية', ticker: '2382', name: 'شركة المنجم للأغذية', qty: 333, avgCost: 66.7822, price: 51.00, target: '' },
+          { id: 'der-4183', portfolio: 'دراية المالية', ticker: '4183', name: 'سمو', qty: 950, avgCost: 39.4254, price: 29.22, target: '' },
+          { id: 'der-4330', portfolio: 'دراية المالية', ticker: '4330', name: 'الراجحي ريت', qty: 1191, avgCost: 8.2236, price: 7.09, target: '' },
+          { id: 'der-7203', portfolio: 'دراية المالية', ticker: '7203', name: 'علم', qty: 51, avgCost: 631.4706, price: 637.50, target: '' },
+          { id: 'der-4140', portfolio: 'دراية المالية', ticker: '4140', name: 'الموارد', qty: 50, avgCost: 88.7930, price: 83.85, target: '' },
+          { id: 'der-2081', portfolio: 'دراية المالية', ticker: '2081', name: 'الخريف', qty: 9, avgCost: 128.4578, price: 80.35, target: '' },
+          { id: 'der-2150', portfolio: 'دراية المالية', ticker: '2150', name: 'أميانتيت', qty: 2000, avgCost: 22.0974, price: 9.02, target: '' },
+          { id: 'der-2310', portfolio: 'دراية المالية', ticker: '2310', name: 'سبكيم', qty: 5602, avgCost: 25.2594, price: 12.00, target: '' },
+
+          // الراجحي كابيتال
           { id: 'raj-4003', portfolio: 'الراجحي كابيتال', ticker: '4003', name: 'إكسترا', qty: 183, avgCost: 99.98, price: 67.15, target: '' },
           { id: 'raj-2150', portfolio: 'الراجحي كابيتال', ticker: '2150', name: 'زجاج', qty: 0, avgCost: 0, price: 36.40, target: '' }
         ]
@@ -714,7 +719,7 @@
       state = cloneDefault();
       saveState();
       renderAll();
-      document.getElementById('syncText').textContent = 'تمت استعادة البيانات الأصلية';
+      document.getElementById('syncText').textContent = 'تمت استعادة البيانات المحدّثة';
     }
 
     function fmt(num, dec = 2) {
@@ -836,7 +841,7 @@
         : `<div class="alert-item alert-info"><div>لا توجد تنبيهات نشطة حالياً؛ جميع الأهداف مراقبة تلقائياً.</div></div>`;
 
       document.getElementById('lastUpdatedLabel').textContent =
-        state.lastUpdated ? `آخر تحديث للأسعار: ${state.lastUpdated}` : 'آخر تحديث للأسعار: البيانات الأولية المعتمدة';
+        state.lastUpdated ? `آخر تحديث للأسعار: ${state.lastUpdated}` : 'آخر تحديث للأسعار: كشف دراية المحدّث';
 
       document.getElementById('portfoliosGrid').innerHTML = summaries.map(s => `
         <div class="p-card">
@@ -888,7 +893,7 @@
             <td><strong>${h.ticker}</strong></td>
             <td>${h.name}</td>
             <td>${h.qty > 0 ? fmt(h.qty, 0) : '<span class="warn-txt">بانتظار الإدخال</span>'}</td>
-            <td>${avgDisplay > 0 ? fmt(avgDisplay, 2) : '—'}</td>
+            <td>${avgDisplay > 0 ? fmt(avgDisplay, 4) : '—'}</td>
             <td>${fmt(cost)}</td>
             <td><input type="number" step="0.01" class="price-input" value="${h.price || ''}" onchange="updatePrice('${h.id}', this.value)" /></td>
             <td><strong>${fmt(mv)}</strong></td>
